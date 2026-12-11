@@ -29,7 +29,9 @@ test('launch sitemap contains implemented public pages only', () => {
   assert.match(sitemapXml(true), /<loc>https:\/\/structcapital.net\/<\/loc>/)
   assert.match(sitemapXml(true), /<loc>https:\/\/structcapital.net\/features<\/loc>/)
   assert.match(sitemapXml(true), /<loc>https:\/\/structcapital.net\/contact<\/loc>/)
-  assert.doesNotMatch(sitemapXml(true), /design-system|privacy|terms|lastmod/)
+  assert.match(sitemapXml(true), /<loc>https:\/\/structcapital.net\/inzira\/privacy<\/loc>/)
+  assert.match(sitemapXml(true), /<loc>https:\/\/structcapital.net\/delete-account<\/loc>/)
+  assert.doesNotMatch(sitemapXml(true), /design-system|structcapital\.net\/(?:privacy|terms)<|lastmod/)
 })
 
 

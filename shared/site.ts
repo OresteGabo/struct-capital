@@ -11,6 +11,7 @@ export const site = {
 // Add only implemented, reviewed public routes. Review pages never enter the sitemap.
 export const learningDraftRoutes = learning.articles.filter(article => article.status === 'draft').map(article => `/learn/${article.slug}`)
 export const publicRoutes = ['/', '/features', '/how-it-works', '/about', '/faq', '/contact', '/institutions', '/learn',
+  '/inzira/privacy', '/delete-account',
   ...learning.categories.map(category => `/learn/category/${category.slug}`),
   ...learning.articles.filter(article => article.status === 'source-checked').map(article => `/learn/${article.slug}`),
 ]
@@ -24,6 +25,8 @@ export const navigation = [
 ] as const
 export const footerNavigation = [...navigation, { label: 'For institutions', to: '/institutions' }] as const
 export const legalNavigation = [
+  { label: 'Inzira Privacy Policy', to: '/inzira/privacy' },
+  { label: 'Inzira account deletion', to: '/delete-account' },
   { label: 'Privacy draft', to: '/privacy' },
   { label: 'Terms draft', to: '/terms' },
 ] as const

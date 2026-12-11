@@ -34,7 +34,9 @@ Build a fast, professional, SEO-friendly public marketing and educational websit
 | `/institutions` | Current independent positioning, verified app foundations, hypotheses and exploratory collaboration models | View inquiry availability / discuss through existing contact |
 | `/about` | Mission, independent software positioning | Explore vision |
 | `/contact` | Support, feedback, institutional inquiries | Send inquiry |
-| `/privacy`, `/terms` | Approved legal texts | — |
+| `/privacy`, `/terms` | Website privacy and terms drafts | — |
+| `/inzira/privacy` | Inzira mobile app privacy policy | Request deletion or email the privacy contact |
+| `/delete-account` | Delete an Inzira account in-app or request deletion by email | Email the privacy contact |
 
 Do not publish placeholder legal policies as if legally approved.
 
@@ -93,8 +95,10 @@ The header/footer link to real homepage anchors. Light/dark roles, focus and red
 | `/contact` | Accessible inquiry form and same-origin server integration boundary; off by default, no fabricated acceptance, no attachments; see CONTACT_INTEGRATION.md |
 | `/privacy` | Explicit noindex draft covering known website processing and unresolved operator/provider/retention/app-policy review |
 | `/terms` | Explicit noindex draft covering product/information boundaries and unresolved contractual provisions |
+| `/inzira/privacy` | Public, prerendered privacy policy for the mobile app with a link to the deletion request page |
+| `/delete-account` | Public, prerendered instructions and an email link to initiate deletion without the app |
 
-All routes use shared layout, breadcrumbs, tokens and distinct title/description/social metadata. Primary/footer navigation now links to real page routes; legal links are labeled drafts. Only the six public marketing routes (including `/`) enter a launch sitemap. Drafts and the internal design review never enter it. The homepage sections remain intact; no confidential original screenshot is added.
+All routes use shared layout, breadcrumbs, tokens and distinct title/description/social metadata. The footer distinguishes the public Inzira resources from the website drafts. The Inzira pages enter the sitemap when launch indexing is enabled. Drafts and the internal design review stay out of the sitemap. The homepage sections remain intact; no confidential original screenshot is added.
 
 ## Implemented learning experience — 2026-10-30
 

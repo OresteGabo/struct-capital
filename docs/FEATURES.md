@@ -45,7 +45,8 @@
 | Public aggregate statistics | EXPLORATORY | Optional; no fabricated counts |
 | Institutional positioning page | Implemented locally | `/institutions`: current software foundations, research hypotheses, potential models, data/consent principles and independence; no institutional product or partner asserted |
 | Contact/institution inquiry boundary | PARTIAL | Form + validated server adapter implemented/tested; real delivery is off until approved endpoint/credentials are configured; no partnership claim |
-| Website legal pages | Draft only | `/privacy` and `/terms` visibly marked unapproved, noindex, excluded from sitemap; app privacy details still require review |
+| Website legal pages | Draft only | `/privacy` and `/terms` visibly marked unapproved, noindex, and excluded from the sitemap |
+| Inzira app privacy and account deletion pages | Implemented | Separate public app privacy disclosure and external email request path; mailbox operation, retention limits, and responsible operator details require confirmation |
 | Store download links | PLANNED | Display only when verified |
 
 ## Future-only capabilities

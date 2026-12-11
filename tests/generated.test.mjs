@@ -161,6 +161,19 @@ test('every internal page link and anchor resolves in the generated output', () 
   }
 })
 
+test('Inzira privacy and account deletion work without sign-in or a website form', () => {
+  const privacy = pages.get('/inzira/privacy')
+  const deletion = pages.get('/delete-account')
+  assert.match(privacy, /<h1[^>]*>Inzira Privacy Policy<\/h1>/)
+  assert.match(privacy, /href="\/delete-account"/)
+  assert.match(privacy, /href="mailto:privacy@structcapital\.net"/)
+  assert.match(deletion, /<h1[^>]*>Delete your Inzira account<\/h1>/)
+  assert.match(deletion, /href="mailto:privacy@structcapital\.net\?subject=Inzira%20account%20deletion%20request"/)
+  assert.match(deletion, /href="\/inzira\/privacy"/)
+  assert.match(deletion, /provider backups/)
+  assert.doesNotMatch(privacy + deletion, /<form\b|<input\b|Not approved/)
+})
+
 test('legal drafts are explicit and contact is honestly unavailable by default', () => {
   for (const path of ['/privacy', '/terms']) {
     assert.match(pages.get(path), /Draft/)
