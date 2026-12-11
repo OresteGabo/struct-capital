@@ -41,7 +41,7 @@ useSiteSeo({
 
       <section class="mt-10">
         <h2 class="text-title">Privacy questions and requests</h2>
-        <p>To request access to, correction of, export of, or deletion of your information, or to raise other privacy questions, email <ScLink to="mailto:privacy@structcapital.net" external>privacy@structcapital.net</ScLink>. Inzira may need to verify your identity before acting on a request. Please keep passwords, invitation links, and investment documents out of your email.</p>
+        <p>To request access to, correction of, export of, or deletion of your information, or to raise other privacy questions, email <ScLink to="mailto:privacy@structcapital.net" external>privacy@structcapital.net</ScLink>. Zoho Mail handles messages to the privacy and support addresses so Inzira can respond. Inzira may need to verify your identity before acting on a request. Please keep passwords, invitation links, and investment documents out of your email.</p>
       </section>
     </div>
   </ScContainer>
