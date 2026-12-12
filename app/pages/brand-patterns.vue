@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import ScBrandPattern from '../components/brand/ScBrandPattern.vue'
 import PatternPreviewFrame from '../components/brand/PatternPreviewFrame.vue'
-import { brandPatterns, brandPatternFamilies, getBrandPattern, type BrandPatternId } from '~~/shared/brand-patterns'
+import { BrandPattern, brandPatterns, brandPatternFamilies, getBrandPattern, type BrandPatternId } from '~~/shared/brand-patterns'
 import { defaultBrandPatternConfig, brandPatternLimits, normalizeBrandPatternConfig } from '~~/shared/brand-pattern-config'
 import { websiteBrandPatterns } from '~~/shared/website-brand-patterns'
 
@@ -12,13 +12,18 @@ const family = ref('all')
 const theme = ref<'light' | 'dark'>('light')
 const viewport = ref(1440)
 const compare = ref(false)
-const comparison = ref<BrandPatternId>('capital-arc-01')
+const comparison = ref<BrandPatternId>(BrandPattern.CapitalArc01)
 const status = ref('Changes are local and held in memory. Public pages are unchanged.')
 const code = useTemplateRef<HTMLTextAreaElement>('code')
 const filtered = computed(() => brandPatterns.filter(pattern => family.value === 'all' || pattern.family === family.value))
 const selected = computed(() => getBrandPattern(config.value.pattern))
 const comparisonConfig = computed(() => ({ ...normalizeBrandPatternConfig(config.value), pattern: comparison.value }))
-const copiedConfig = computed(() => `import type { BrandPatternConfig } from '~~/shared/brand-pattern-config'\n\nexport const heroPattern = ${JSON.stringify(normalizeBrandPatternConfig(config.value), null, 2)} satisfies BrandPatternConfig\n`)
+const copiedConfig = computed(() => {
+  const settings = normalizeBrandPatternConfig(config.value)
+  const member = Object.entries(BrandPattern).find(([, id]) => id === settings.pattern)?.[0]
+  const literal = JSON.stringify(settings, null, 2).replace(JSON.stringify(settings.pattern), `BrandPattern.${member}`)
+  return `import { BrandPattern } from '~~/shared/brand-patterns'\nimport type { BrandPatternConfig } from '~~/shared/brand-pattern-config'\n\nexport const heroPattern = ${literal} satisfies BrandPatternConfig\n`
+})
 function reset() { config.value = { ...defaultBrandPatternConfig, pattern: config.value.pattern }; status.value = 'Scale, position, layout and intensity reset.' }
 async function copy() {
   try {

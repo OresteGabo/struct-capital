@@ -160,8 +160,12 @@ A separate dev-only `/brand-patterns` gallery auditions decorative artwork using
 
 ## Configured decorative homepage layers — 2026-11-03
 
-Approved decorative integration adds a 75%-intensity structural-fold-01 hero and a 65%-intensity capital-arc-04 workflow divider. Optional lower-right independence/product accents default off. Existing wording, factual boundaries, section order, CTAs/navigation, SEO, official identity and authentic screenshots remain unchanged. CSS places the hero artwork behind product imagery on stacked layouts; all layers are inert and non-interactive. See [Brand patterns](BRAND_PATTERNS.md).
+Approved decorative integration uses the owner-selected capital-arc-01 hero at full authored intensity, with stronger token-based artwork following reference review, and a 65%-intensity capital-arc-04 workflow divider. Optional lower-right independence/product accents default off. Existing wording, factual boundaries, section order, CTAs/navigation, SEO, official identity and authentic screenshots remain unchanged. CSS places the hero artwork behind product imagery on stacked layouts; all layers are inert and non-interactive. See [Brand patterns](BRAND_PATTERNS.md).
 
 ## Caption clearance audit correction — 2026-11-03
 
 On stacked homepage layouts, the authentic report callout now follows the phone caption with a 1rem gap; on two-column layouts the caption aligns right to avoid the callout. Wording, screenshot sources, navigation and semantic section structure are unchanged. This deliberate spacing correction is independent of pattern switching. See [Brand patterns](BRAND_PATTERNS.md#final-audit--2026-11-03).
+
+## Quiet section accents — 2026-11-03
+
+The homepage retains its configured hero and workflow arc, adds small SC Cut facets beside the product heading, and places a compact SC Cut divider above the closing CTA. Feature cards, FAQ, trust copy and the independence panel remain visually clear. This extension changes decoration only; approved text, headings, links, SEO, authentic imagery and normal-flow geometry are preserved. All choices remain independently configurable in `shared/website-brand-patterns.ts`, with nullable product/closing slots for disabling them.

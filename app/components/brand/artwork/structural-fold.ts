@@ -7,12 +7,13 @@ export const structuralFold = {
       plane('M525 601 L1240 188 V365 L650 706Z'),
       plane('M760 465 V340 Q760 319 782 306 L1020 169 V324 Q1020 344 998 357Z', 'return'),
       line('M525 601 L1240 188', .7, 'gold'),
-      line('M760 465 V340 Q760 319 782 306 L1020 169', .55, 'quiet'),
+      line('M760 465 V340 Q760 319 782 306 L1020 169', .9, 'edge', 1.5),
+      line('M690 321 V205 Q690 180 714 166 L1240 -138', .9, 'edge', 1.5),
     ],
     mobile: [
       plane('M70 366 L440 152 V247 L165 406Z'),
       plane('M260 256 V173 Q260 159 274 151 L410 73 V169Z', 'return'),
-      line('M70 366 L440 152', .7, 'gold'),
+      line('M70 366 L440 152', .9, 'edge', 1.5),
     ],
   },
   'structural-fold-02': {

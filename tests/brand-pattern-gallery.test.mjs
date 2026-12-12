@@ -3,7 +3,7 @@ import { test } from 'node:test'
 import { mkdir, writeFile } from 'node:fs/promises'
 import { chromium } from 'playwright'
 import { websiteBrandPatterns } from '../shared/website-brand-patterns.ts'
-import { brandPatterns, brandPatternFamilies } from '../shared/brand-patterns.ts'
+import { BrandPattern, brandPatterns, brandPatternFamilies } from '../shared/brand-patterns.ts'
 import { normalizeBrandPatternConfig, defaultBrandPatternConfig, brandPatternPreviewUrl } from '../shared/brand-pattern-config.ts'
 
 const origin = process.env.PATTERN_GALLERY_ORIGIN ?? 'http://127.0.0.1:3000'
@@ -81,7 +81,12 @@ test('gallery browses all families, preserves real content, compares and copies 
     await page.getByRole('status').filter({ hasText: 'Pattern configuration copied.' }).waitFor()
     const copied = await page.evaluate(() => navigator.clipboard.readText())
     assert.equal(copied, await page.getByLabel('Layer configuration · TypeScript').inputValue())
-    const config = JSON.parse(copied.slice(copied.indexOf('{\n'), copied.indexOf(' satisfies BrandPatternConfig')))
+    assert.match(copied, /import \{ BrandPattern \} from '~~\/shared\/brand-patterns'/)
+    const literal = copied.slice(copied.indexOf('{\n'), copied.indexOf(' satisfies BrandPatternConfig'))
+    const config = JSON.parse(literal.replace(/BrandPattern\.(\w+)/g, (_, member) => {
+      assert.ok(Object.hasOwn(BrandPattern, member), `Unknown enum member: ${member}`)
+      return JSON.stringify(BrandPattern[member])
+    }))
     assert.deepEqual(config, { ...defaultBrandPatternConfig, scale: 1.25, x: -10, y: 15, intensity: 0 })
     await selectedFrame.locator('.sc-pattern-layer:visible .sc-pattern-layer__position[style*="scale(1.25)"]').waitFor({ state: 'attached' })
     const target = new URL(await page.getByRole('link', { name: /Open selected pattern preview at full size/ }).getAttribute('href'), origin)

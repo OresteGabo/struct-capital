@@ -4,10 +4,10 @@ import { line, plane, type PatternArtwork } from './types'
 export const scCut = {
   'sc-cut-01': {
     desktop: [
-      plane('M720 580 V274 Q720 251 740 239 L849 176 V505Z', 'veil'),
-      plane('M884 527 V104 Q884 80 905 68 L1039 -9 V438Z'),
-      plane('M1091 630 V349 Q1091 326 1111 314 L1245 237 V541Z', 'return'),
-      line('M720 580 V274 Q720 251 740 239 L849 176 M884 527 V104 Q884 80 905 68 L1039 -9', .55, 'gold'),
+      plane('M620 580 V274 Q620 251 640 239 L769 165 V494Z', 'veil'),
+      plane('M800 527 V104 Q800 80 821 68 L975 -21 V426Z'),
+      plane('M1020 630 V349 Q1020 326 1040 314 L1215 213 V517Z', 'return'),
+      line('M620 580 V274 Q620 251 640 239 L769 165 M800 527 V104 Q800 80 821 68 L975 -21', .55, 'gold'),
     ],
     mobile: [
       plane('M192 374 V122 Q192 105 207 96 L278 55 V324Z'),

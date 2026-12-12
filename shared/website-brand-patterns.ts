@@ -1,4 +1,4 @@
-import { getBrandPattern } from './brand-patterns.ts'
+import { BrandPattern, getBrandPattern } from './brand-patterns.ts'
 import { defaultBrandPatternConfig, type BrandPatternConfig } from './brand-pattern-config.ts'
 
 export interface WebsiteBrandPatterns {
@@ -9,6 +9,7 @@ export interface WebsiteBrandPatterns {
   }
   dividers: {
     workflow: BrandPatternConfig | null
+    closing?: BrandPatternConfig | null
   }
 }
 
@@ -18,6 +19,7 @@ export function defineWebsiteBrandPatterns(config: WebsiteBrandPatterns): Websit
     [config.sections.independence, 'section'],
     [config.sections.product, 'section'],
     [config.dividers.workflow, 'divider'],
+    [config.dividers.closing, 'divider'],
   ] as const
   for (const [choice, placement] of slots) {
     if (choice && !getBrandPattern(choice.pattern).placements.includes(placement)) {
@@ -32,17 +34,27 @@ export function defineWebsiteBrandPatterns(config: WebsiteBrandPatterns): Websit
 export const websiteBrandPatterns = defineWebsiteBrandPatterns({
   hero: {
     ...defaultBrandPatternConfig,
-    pattern: 'structural-fold-01',
-    intensity: .75,
+    pattern: BrandPattern.ScCut01,
+    intensity: 1,
   },
   sections: {
     independence: null,
-    product: null,
+    product: {
+      ...defaultBrandPatternConfig,
+      pattern: BrandPattern.ScCut03,
+      layout: 'desktop',
+      intensity: .7,
+    },
   },
   dividers: {
+    closing: {
+      ...defaultBrandPatternConfig,
+      pattern: BrandPattern.ScCut04,
+      intensity: .85,
+    },
     workflow: {
       ...defaultBrandPatternConfig,
-      pattern: 'capital-arc-04',
+      pattern: BrandPattern.CapitalArc04,
       intensity: .65,
     },
   },

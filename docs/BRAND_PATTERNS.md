@@ -8,18 +8,19 @@ This collection is for decorative marketing-website artwork, separate from the l
 
 `app/components/brand/ScBrandPattern.vue` is the rendering entry point. It composes native SVG paths, token-based gradients and clipping from six focused modules in `app/components/brand/artwork/`. Geometry is authored once there, not duplicated in standalone public SVGs or bitmap backgrounds. The inline SVG output is the artwork; no raster asset is required at runtime.
 
-`shared/brand-patterns.ts` exports `brandPatternFamilies`, `brandPatterns`, `getBrandPattern`, and typed ID/family/placement/theme/layout definitions. All catalog IDs below are implemented. Each registry entry supplies its name, intended placements, supported themes, desktop/mobile viewBox, mobile treatment and default settings (`layout: 'auto'`, `intensity: 1`).
+`shared/brand-patterns.ts` exports the `BrandPattern` enum-style constants, `brandPatternFamilies`, `brandPatterns`, `getBrandPattern`, and typed ID/family/placement/theme/layout definitions. All catalog IDs below are implemented. Each registry entry supplies its name, intended placements, supported themes, desktop/mobile viewBox, mobile treatment and default settings (`layout: 'auto'`, `intensity: 1`).
 
 Reusable renderer example:
 
 ```vue
 <script setup lang="ts">
 import ScBrandPattern from '~/components/brand/ScBrandPattern.vue'
+import { BrandPattern } from '~~/shared/brand-patterns'
 </script>
 
 <template>
-  <ScBrandPattern pattern="structural-fold-01" />
-  <ScBrandPattern pattern="capital-arc-04" layout="desktop" :intensity="0.75" />
+  <ScBrandPattern :pattern="BrandPattern.StructuralFold01" />
+  <ScBrandPattern :pattern="BrandPattern.CapitalArc04" layout="desktop" :intensity="0.75" />
 </template>
 ```
 
@@ -27,11 +28,12 @@ import ScBrandPattern from '~/components/brand/ScBrandPattern.vue'
 | --- | --- |
 | `pattern` | Required `BrandPatternId`; unknown IDs throw an explicit error rather than silently displaying another composition |
 | `layout` | `'auto'` default, or explicit `'desktop'` / `'mobile'` for review; auto uses the component's container width, mobile at ≤1023px |
+| `cover` | Default false; internal layer option to fill a definite-height host with centered desktop / right-anchored mobile slice cropping |
 | `intensity` | Default 1; finite values clamp to 0–1, non-finite values fall back to 1; attenuates the entire composition |
 
 Normal artwork uses 1200×600 desktop and 400×360 mobile viewBoxes. Dividers use 1200×160 and 400×100. Width is fluid with the native aspect ratio; the component does not position itself over page content. An integrating wrapper must provide isolation, layering and content-safe placement. Mobile geometry is separately authored, not a transformed desktop crop. Automatic layout uses CSS container queries and needs no client script.
 
-Theme inherits the existing CSS tokens/`data-theme`/system preference; there is no separate theme prop or competing theme state. Gradients retain the same restrained alpha ranges in both schemes while `--sc-primary` changes from olive to cream. Stops, fills and fine lines were reviewed against both backgrounds. Do not apply CSS inversion. Gradient/clip IDs use Vue's SSR-stable `useId`, separately suffixed for each view; repeated variants in one app do not collide. Stroke gradients use user-space coordinates so purely horizontal paths remain visible. Strokes retain their CSS-pixel width while artwork scales.
+Theme inherits the existing CSS tokens/`data-theme`/system preference; there is no separate theme prop or competing theme state. Light artwork uses visible olive/gold tonal fills (up to 80% alpha at a fold return) and fine edges (up to 95%). Dark mode follows the existing root attribute/system preference and multiplies tonal alpha by .55 because `--sc-primary` changes from olive to cream. The intensity control attenuates this authored palette; 1 is the intended full-strength preview. Do not apply CSS inversion. Gradient/clip IDs use Vue's SSR-stable `useId`, separately suffixed for each view; repeated variants in one app do not collide. Stroke gradients use user-space coordinates so purely horizontal paths remain visible. Strokes retain their CSS-pixel width while artwork scales.
 
 The root is inert, `aria-hidden`, non-interactive and clipped. SVGs are non-focusable. Forced-color mode hides the decoration while reserving its layout space; no motion, filters, scripts, external references, text or embedded images are authored into the SVG. The official monogram was used as geometric evidence only; no shared/social component or logo master needed modification.
 
@@ -102,7 +104,7 @@ Canonical values remain in `app/assets/css/tokens.css`. Do not sample replacemen
 | `--sc-primary` | Olive light / cream dark | Theme-aware fine lines and SC-derived accents |
 | `--sc-border` | `#d9d5c5` light / `#414735` dark | Quiet supporting contours |
 
-Proposed starting ranges, subject to rendered review: broad tonal layers 4–16% opacity, structural edges 12–28%, isolated accents up to 45% only away from copy. Use opacity and token-to-transparent gradients; no white fade baked over a dark surface. Dark compositions need independent stop-opacity review, not inversion filters. Preserve semantic text, outline and focus colors. Sage, coupon blue, maturity green and status colors remain available for their existing meanings, not extra pattern palettes.
+The initial proposed ranges (4–16% broad layers, 12–28% edges) proved too faint against the supplied references and are superseded by the visibility revision below. Current light stops reach 62% for planes, 80% for returns, 42% for soft veils, and 90–95% for fine edges, before per-shape opacity and intensity. Use opacity and token-to-transparent gradients; no white fade baked over a dark surface. Dark compositions need independent stop-opacity review, not inversion filters. Preserve semantic text, outline and focus colors. Sage, coupon blue, maturity green and status colors remain available for their existing meanings, not extra pattern palettes.
 
 ### Geometry and logo integrity
 
@@ -147,7 +149,7 @@ IDs below are the stable registry identifiers. Each variant changes path topolog
 
 | ID / composition | Distinct construction | Intended desktop use | Mobile treatment |
 | --- | --- | --- | --- |
-| `investment-horizon-01` — Quiet saddle | Two shallow layers form a dip and gentle shoulder, with neither a steadily rising profile nor markers | Low hero backdrop beneath the product | One broad shallow layer below the screenshot |
+| `investment-horizon-01` — Quiet saddle | Two raised layers form a dip and gentle shoulder, with neither a steadily rising profile nor markers | Hero backdrop visible beside the middle of the product, fading at the base | One raised bank behind the phone, fading below the caption |
 | `investment-horizon-02` — Offset disc | A partly concealed soft disc sits behind an off-centre ridge; no glow or implied sunrise promise | Supporting section illustration; pair with neutral existing copy | Smaller clipped disc and single ridge on one edge |
 | `investment-horizon-03` — Open valley | Opposing low banks leave an open valley/negative-space channel near the centre-right | Wide product section background with content outside the banks | Keep one bank only; do not place the headline inside a narrow valley |
 | `investment-horizon-04` — Distant strata | Three nearly horizontal tonal bands end at different positions with generous vertical separation | Shallow section transition; flat enough to avoid a performance curve | Two bands, cropped ends, ample gap; no tiny stacked lines |
@@ -156,7 +158,7 @@ IDs below are the stable registry identifiers. Each variant changes path topolog
 
 | ID / composition | Distinct construction | Intended desktop use | Mobile treatment |
 | --- | --- | --- | --- |
-| `guided-path-01` — Side passage | One line bends around the product area with two quiet non-directional markers at unequal intervals | Hero product-side accent; does not connect to screenshot controls | One bend and one small marker beside the product |
+| `guided-path-01` — Side passage | A 2.25px line bends beside the product area with two visible non-directional markers at unequal intervals | Hero product-side accent; does not connect to screenshot controls | One bend and one small marker beside the product |
 | `guided-path-02` — Three turns | A predominantly horizontal path alternates rounded turns above/below its centreline; no upward progression | Supporting workflow-section decoration, separate from real step labels | A short vertical meander beside the stacked region; no implied reading order |
 | `guided-path-03` — Angular detour | A precise open path combines ±30° segments and a vertical return with one SC-derived facet at the turn | Section corner or screenshot accompaniment | Keep a single turn/facet; avoid cropping it into an arrowhead |
 | `guided-path-04` — Interrupted link | Two thin rule segments are bridged by a small offset path with one restrained marker | Low divider; no timeline dates, chart axes or hover behavior | Shorten straight segments, retain the recognisable offset bridge |
@@ -265,7 +267,7 @@ import ScBrandPatternLayer from '~/components/brand/ScBrandPatternLayer.vue'
 import type { BrandPatternConfig } from '~~/shared/brand-pattern-config'
 
 const heroPattern = {
-  pattern: 'structural-fold-01',
+  pattern: BrandPattern.StructuralFold01,
   layout: 'auto',
   scale: 1,
   x: 0,
@@ -328,22 +330,23 @@ The shipped choices are:
 
 | Configuration field | Default | Purpose |
 | --- | --- | --- |
-| `hero.pattern` | `structural-fold-01` | Crossing Planes, selected against Capital Arc in the gallery |
-| `hero.intensity` | `0.75` | Subdued folds behind the real product screenshot |
+| `hero.pattern` | `BrandPattern.ScCut01` | Owner’s current selection; use `BrandPattern.StructuralFold01` for Crossing Planes |
+| `hero.intensity` | `1` | Full authored strength behind the real product screenshot |
 | `hero.layout` | `auto` via defaults | Desktop artwork in the two-column hero; mobile artwork in the stacked product stage |
 | `hero.scale`, `hero.x`, `hero.y` | `1`, `0`, `0` via defaults | Original geometry and position |
 | `sections.independence` | `null` | Optional compact accent in the independence section |
-| `sections.product` | `null` | Optional compact accent in the real-app section |
+| `sections.product` | `BrandPattern.ScCut03`, `.7`, `layout: desktop` | Compact two-facet signature in the product-heading gutter |
 | `dividers.workflow.pattern` | `capital-arc-04` | Tangent Interval as one small workflow-edge ornament |
 | `dividers.workflow.intensity` | `0.65` | Quiet supporting detail, not another large background |
+| `dividers.closing` | `BrandPattern.ScCut04`, `.85` | Small signature above the final CTA; optional, `null` disables it |
 
-For an arc-led hero, change just the ID, retaining the other values:
+Import `BrandPattern` from `./brand-patterns.ts` in `shared/website-brand-patterns.ts` (already imported). Change just the enum member, retaining the other values:
 
 ```ts
 hero: {
   ...defaultBrandPatternConfig,
-  pattern: 'capital-arc-01',
-  intensity: .75,
+  pattern: BrandPattern.CapitalArc01,
+  intensity: 1,
 },
 ```
 
@@ -356,21 +359,21 @@ sections: {
   independence: null,
   product: {
     ...defaultBrandPatternConfig,
-    pattern: 'sc-cut-03',
+    pattern: BrandPattern.ScCut03,
     intensity: .35,
   },
 },
 ```
 
-For the independence slot, an example is `capital-contour-02` at `.3` intensity. Section accents are clipped to a small lower-right corner (up to 360×180px), and are off by default to preserve negative space. Review each enabled accent against its real section copy in both themes.
+For the independence slot, an example is `capital-contour-02` at `.3` intensity. The independence accent remains an optional lower-right corner (up to 360×180px), off by default. The enabled product accent is a separate compact upper-right signature: 160–336px wide at a 2:1 ratio, inside the section’s existing top padding. Its desktop composition is intentionally used as a small two-facet stamp at every breakpoint. Review each enabled accent against its real section copy in both themes.
 
-To change the divider, replace `dividers.workflow.pattern` with another divider ID, for example `sc-cut-04`. To remove it, set `dividers.workflow: null`. All four slots are independent and accept `null`. Setting `hero: null` disables hero artwork and restores the earlier muted screenshot stage and faint official-symbol watermark; it does not disable other slots. A changed source configuration updates in dev and takes effect in production only after the usual reviewed build/deployment workflow.
+To change the divider, replace `dividers.workflow.pattern` with another divider ID, for example `sc-cut-04`. To remove it, set `dividers.workflow: null`. Hero, both section slots and both divider slots are independent and accept `null`. The newer closing-divider slot may also be omitted. Setting `hero: null` disables hero artwork and restores the earlier muted screenshot stage and faint official-symbol watermark; it does not disable other slots. A changed source configuration updates in dev and takes effect in production only after the usual reviewed build/deployment workflow.
 
 ### Integration behavior
 
 `app/pages/index.vue` consumes this config. Its optional `patterns` prop exists for the dev preview; public routing does not derive artwork from query parameters, visitors, timers or random values. The homepage text, semantic sections, links, metadata helper and approved screenshot sources/dimensions are preserved.
 
-The hero has two static decorative hosts with identical settings and unique SVG IDs. CSS shows one: the whole isolated hero at ≥1024px, or the isolated product stage below that breakpoint. For hero `layout: auto`, each host explicitly selects the artwork matching the existing page breakpoint, avoiding container-width ambiguity at 1024px. Explicit desktop/mobile overrides are still honored. Generic ScBrandPattern/ScBrandPatternLayer auto layout elsewhere continues to use container width.
+The hero has two static decorative hosts with identical settings and unique SVG IDs. Both fill their host height using SVG slice cropping; desktop centers the crop and mobile anchors to the authored right edge. Desktop spans the homepage container’s full inline width through `100cqw`, including the gutters but excluding scrollbar width; the content grid stays unchanged. CSS shows one: the whole isolated hero at ≥1024px, or the isolated product stage below that breakpoint. For hero `layout: auto`, each host explicitly selects the artwork matching the existing page breakpoint, avoiding container-width ambiguity at 1024px. Explicit desktop/mobile overrides are still honored. Generic ScBrandPattern/ScBrandPatternLayer auto layout elsewhere continues to use container width.
 
 With a hero enabled, the old watermark is omitted and the product stage is transparent so folds appear behind authentic imagery. Decorative hosts are absolute, clipped, inert, aria-hidden and pointer-events none; negative stacking stays inside isolated parents. No content is shifted or covered by an interactive layer. The optional section accents and small workflow divider are absolute too, preserving existing section spacing. Official logos and original screenshots are unchanged.
 
@@ -492,3 +495,83 @@ Validated using Node 24.22.2 and the installed Playwright Chromium on macOS. To 
 Production HTTP tests confirm 404 plus unchanged frame denial for `/brand-patterns`, `/brand-patterns-preview`, `/social-studio`, `/social-studio-render`, `/api/social-export`, `/api/pattern-export` and `/api/brand-patterns/export`. Artifact scans exclude the gallery controls/message code, editor routes, source maps and local export files. Existing contact behavior remains covered by its normal tests.
 
 Repository verification confirms all 14 existing brand/product/reference image files byte-identical to pre-pattern HEAD, with hashes recorded in `exports/brand-patterns/final-audit/repository-report.json`. Dependencies, engines, lockfile and both Swift asset scripts are unchanged. All review PNGs are ignored and outside `public/`. Final evidence includes 96 isolated specimens, 48 switch captures, the public-default viewport captures, and reports. No unresolved pattern rendering defect remains in the reviewed cases; the scope limits above still apply. No push, merge, deployment or publication was performed.
+
+
+## Visibility revision — 2026-11-03
+
+The owner’s reference comparison showed that the original low-alpha implementation was almost invisible. The historical audit above verified rendering and content safety, but its visual-strength judgment did not match the intended references. This revision supersedes that palette/coverage judgment.
+
+- Preserve all 24 stable IDs and the official token colors. Strengthen the shared gradients; use a separate .55 multiplier for dark tonal stops. Add a fine background/cream rim to Crossing Planes without filters.
+- Preserve the owner’s uncommitted `capital-arc-01` selection and raise hero intensity from .75 to 1. Optional sections remain off; the small divider remains independent.
+- Extend the desktop decorative canvas into the outer gutters and fill the hero height. Keep the copy grid, real screenshots, navigation, buttons and SEO unchanged. Mobile uses its separate geometry with a right-anchored crop inside the product stage, away from the headline.
+- Raise the Low Sweep arc behind the phone, add a mobile tonal veil, widen the Open Chamber contours and Staggered Blades so they remain visible beside real imagery. Other compositions inherit the stronger palette without changing their identities.
+- At intensity 1, expect clearly visible shapes rather than watermark-level decoration. Use the gallery to reduce intensity when using compact section/divider variants, and review newly enabled accents against their actual copy.
+
+Current configuration example (only the ID needs to change to switch from the arc to the fold):
+
+```ts
+hero: {
+  ...defaultBrandPatternConfig,
+  pattern: BrandPattern.StructuralFold01,
+  intensity: 1,
+},
+```
+
+Review evidence is local and ignored, under `exports/brand-patterns/strength-review/`; generated artwork is not placed in `public/`. Fresh verification results follow. No deployment, push or merge is part of this revision.
+
+
+### Visibility revision verification
+
+- `npm run build:vercel`: passed on Node 24.15.0 in an isolated copy of the final source, preserving the running dev server. Includes Nuxt/studio type checks, lint, 17 unit/content tests, 34 semantic contrast checks, production build and 11 artifact tests. Editing routes/code remain excluded from the production artifact.
+- `npm run patterns:review`: 96 specimens passed, all 24 IDs × desktop/mobile × light/dark. Maximum native SVG size is now 5,345 bytes; path budgets and paint/clip references pass. No raster artwork, filters or dependencies were added.
+- `PATTERN_GALLERY_ORIGIN=http://localhost:3000 npm run patterns:audit`: 48 distinct actual-page renders passed; content, links, screenshots, SEO and content geometry remain invariant between patterns. Default-hero copy background samples still measure at least 6.04:1 across the audited desktop/mobile light/dark cases.
+- `PATTERN_GALLERY_ORIGIN=http://localhost:3000 npm run test:website-patterns`: both tests passed, covering seven widths in both themes, overflow, clicks, forced colors, reduced motion and no-JavaScript rendering. `npm run test:pattern-gallery` with the same origin passed all three tests, including comparison and copied settings.
+- Playwright WebKit smoke checks passed at 1440 and 390px in both themes with decoded authentic images, no page errors and no horizontal overflow. This uses Safari’s rendering engine; it is not a claim of testing every Safari release or physical device.
+- Personally inspected final decoded-image contact sheets for all six families at desktop/light and mobile/dark, plus individual desktop fold/cut/contour and mobile examples. Checked visible artwork, readable headline/CTAs, unchanged real UI and controlled cropping. Guided Path intentionally remains a sparse line composition; section/divider variants are primarily for their documented placements. Optional accents and arbitrary custom transforms need their own contextual review.
+
+Representative final images: `strength-review/families-1440.png`, `strength-review/families-390.png`, `strength-review/structural-fold-1440.png`, `strength-review/capital-arc-1440.png`, and `strength-review/arc-webkit-390-light.png`, all relative to ignored `exports/brand-patterns/`. `strength-review/before-arc.png` records the old faint default for comparison. These local review assets are not shipped publicly. Official assets, screenshot files, token definitions, dependencies and route exclusion configuration are unchanged.
+
+
+## Autocomplete for pattern selection
+
+Use `BrandPattern.CapitalArc01`, `BrandPattern.StructuralFold01`, `BrandPattern.ScCut01`, `BrandPattern.InvestmentHorizon01`, `BrandPattern.GuidedPath01` or `BrandPattern.CapitalContour01`; each family has members `01` through `04`. These are the same 24 stable IDs, with named members for autocomplete. The current website configuration and gallery’s copied TypeScript use these members.
+
+`BrandPattern` is an `as const` enum-style object with a derived value-union type. This avoids TypeScript enum transforms, which the repository’s native Node type-stripping scripts do not support. `BrandPatternId` aliases that union, so invalid member names and unknown IDs fail type checking. Existing serialized strings in URLs, drafts and messages retain the same format; their runtime validation still applies. A regression check confirms all 24 choices resolve to implemented registry entries.
+
+Enum-selection verification: type checks, lint, 17 existing unit/content tests, 34 contrast checks, production Vercel build and 11 artifact checks passed. Gallery tests passed (3), including imported enum expressions in copied configuration; website tests passed (2), including all 24 enum values resolving to registry entries. A strict TypeScript compile probe confirmed invalid member names and unknown IDs are rejected. No artwork geometry or stable serialized IDs changed in this enum-selection update.
+
+
+## Horizon placement and Guided Path visibility — 2026-11-03
+
+Following owner review, Horizon variants 01–03 now raise their banks/ridges beside the middle of the real screenshot instead of leaving most artwork below the initial desktop viewport. Their separate mobile banks are raised too. A token-based vertical horizon gradient fades the foreground toward the base to preserve caption legibility. Variant 04 remains an intentionally shallow divider.
+
+Guided Path uses a 2.25 CSS-pixel primary stroke and 2px marker outlines. Side Passage (01) now routes outside the phone bounds with exposed markers on desktop and mobile, keeping the headline area quiet. Section/divider paths retain their distinct topology, with stronger primary strokes; the angular mobile facet sits beside the phone. No animation, axes, values or new claims are introduced.
+
+Structural Fold and SC Cut artwork, shared colors, content layout and the owner’s current `BrandPattern.ScCut01` website selection are preserved. Evidence for this correction lives in ignored `exports/brand-patterns/placement-review/`.
+
+
+Verification for the placement correction: all 96 isolated SVG specimens, all 48 actual-page switch captures and both seven-width website tests passed. `build:vercel` passed type checks, lint, 17 unit/content tests, 34 semantic contrast checks, production build and 11 artifact checks. A targeted Chromium check sampled the actual caption/note/stage-label text bounds (64 background points per region) for Horizon 01–03 and Guided Path 01–03 at 1440/390px in light/dark: all 24 cases passed, minimum 5.44:1 after the fade correction. This is sampled evidence, not a claim about every pixel or custom transform. WebKit passed eight checks for the two main revised compositions across those widths/themes, without page errors or overflow.
+
+Personally inspected final desktop/light Horizon 01 and 03, desktop/dark Guided Path 01, mobile/dark Horizon 02 and Guided Path 01, plus initial mobile/light comparisons and the final side-by-side `placement-review/comparison.png`. The ignored `caption-contrast.json` records the targeted results; `preserved.json` records unchanged hashes for the approved Fold/Cut artwork and current website configuration. No content, screenshot, logo, dependency, deployment or branch-selection changes were needed for this correction.
+
+
+## Quiet accents through the homepage — 2026-11-03
+
+The hero remains the main artwork. The owner-approved extension adds a restrained rhythm at selected section boundaries, through the same `shared/website-brand-patterns.ts` configuration:
+
+| Location | Configuration | Role |
+| --- | --- | --- |
+| Workflow boundary | `dividers.workflow`: `BrandPattern.CapitalArc04`, intensity `.65` | Existing shallow arc above the workflow; no line is drawn through the step cards |
+| Product heading | `sections.product`: `BrandPattern.ScCut03`, intensity `.7`, layout `desktop` | Small separated facets in the upper-right gutter, away from copy and authentic screenshots |
+| Before the final CTA | `dividers.closing`: `BrandPattern.ScCut04`, intensity `.85` | One short gold/olive signature in the existing gap above the CTA |
+
+Independence, feature cards, FAQ content and the text-heavy trust section stay clear. The independence panel already contains the official mark. Both additions are absolute, clipped, aria-hidden, inert and non-interactive; they introduce no content or spacing changes. The product signature scales down on mobile, and the closing divider remains above the CTA rather than under its text.
+
+Disable a choice with `sections.product: null` or `dividers.closing: null`; change the enum member/intensity in the same object to select another compatible accent. The closing field is optional for existing callers and is checked against the registry’s `divider` placement. The gallery continues to audition the selected hero with the other slots disabled; inspect real section choices on the local homepage.
+
+Review images and the before/after layout report live under ignored `exports/brand-patterns/section-review/`, outside public assets.
+
+
+Section-accent verification: the ten pre/post comparisons (320, 390, 768, 1024 and 1440px, both themes) preserve main text, links, image sources/alt text and all sampled heading/article/link geometry within 0.1px; the closing CTA remains directly clickable. Four WebKit desktop/mobile light/dark cases passed without page errors or horizontal overflow. Existing website tests passed (2, seven widths/both themes), gallery tests passed (3), and `build:vercel` passed type checks, lint, 17 unit/content tests, 34 semantic contrast checks, production build and 11 artifact checks. No artwork definitions, official identity, screenshots, dependencies or production editor exclusions changed during this extension.
+
+Personally inspected the product signature at desktop/light and mobile/light and the closing divider at desktop/light and mobile/dark. Both occupy empty gutters/gaps, with no background artwork under the new text regions. Representative files: `section-review/product-1440-light.png`, `section-review/product-390-light.png`, `section-review/closing-1440-light.png`, `section-review/closing-390-dark.png` and `section-review/accents-overview.png`, relative to `exports/brand-patterns/`. The saved baseline/verification reports are local ignored evidence, not a new required fixture.

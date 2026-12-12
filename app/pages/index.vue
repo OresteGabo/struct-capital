@@ -37,7 +37,7 @@ const questions = [
   <div class="sc-home">
     <ScContainer>
       <section class="home-hero" aria-labelledby="hero-heading">
-        <ScBrandPatternLayer v-if="desktopHero" :config="desktopHero" class="home-hero-pattern--desktop" />
+        <ScBrandPatternLayer v-if="desktopHero" :config="desktopHero" cover class="home-hero-pattern--desktop" />
         <div class="home-hero-copy">
           <p class="home-eyebrow"><span aria-hidden="true" class="home-dot" /> Independent by design · Built for Rwanda</p>
           <h1 id="hero-heading" class="home-title">All your investments.<br><span>One clear picture.</span></h1>
@@ -49,7 +49,7 @@ const questions = [
           <p class="home-boundary"><span aria-hidden="true">↳</span> Portfolio software, not a stockbroker.<br>No broker partnership needed for supported imports or manual entry.</p>
         </div>
         <div class="home-product-stage" :class="{ 'home-product-stage--patterned': patterns.hero }">
-          <ScBrandPatternLayer v-if="mobileHero" :config="mobileHero" class="home-hero-pattern--mobile" />
+          <ScBrandPatternLayer v-if="mobileHero" :config="mobileHero" cover class="home-hero-pattern--mobile" />
           <div class="home-stage-label"><span>The investor’s view</span><span aria-hidden="true">SC / 01</span></div>
           <img v-if="!patterns.hero" src="/brand/struct-capital-symbol.svg" alt="" aria-hidden="true" class="home-watermark" width="320" height="320">
           <ScScreenshot
@@ -121,7 +121,7 @@ const questions = [
       </section>
 
       <section id="product" class="home-section home-pattern-host sc-stack" aria-labelledby="product-heading">
-        <ScBrandPatternLayer v-if="patterns.sections.product" :config="patterns.sections.product" class="home-section-accent" />
+        <ScBrandPatternLayer v-if="patterns.sections.product" :config="patterns.sections.product" class="home-section-accent home-product-accent" />
         <ScSectionHeading id="product-heading" eyebrow="06 / A closer look" title="The app, as it is." description="A closer look at the calendar, document library, and import feedback in the existing application." />
         <div class="home-product-grid">
           <article class="home-screen-card home-screen-calendar"><div class="home-screen-description"><h3 class="text-title">Dates in context</h3><p class="text-muted">Subscription windows, coupon dates, and maturities in a calendar view.</p></div><ScScreenshot src="/product/calendar-detail-700.png" :width="700" :height="934" alt="Cropped calendar from the actual app, showing an October 2026 subscription window and event legend." caption="Calendar excerpt · Captured dates, not a live schedule." full-size /></article>
@@ -145,6 +145,7 @@ const questions = [
       </section>
 
       <div id="explore" class="home-final">
+        <div v-if="patterns.dividers.closing" class="home-closing-divider" aria-hidden="true" inert><ScBrandPatternLayer :config="patterns.dividers.closing" /></div>
         <ScCta title="Get to know your portfolio. And the app behind it." description="See how Struct Capital brings investment records into one clearer picture, without changing how you invest through your broker." to="#product" label="Take a closer look" />
         <p class="mt-4 text-center text-caption text-muted">Explore the app here. Official download links are not published yet.</p>
       </div>
@@ -153,11 +154,16 @@ const questions = [
 </template>
 
 <style scoped>
+/* Full-width decorative canvas; cqw excludes scrollbar width and leaves content geometry intact. */
+.sc-home { container-type: inline-size; }
 .home-hero { position: relative; isolation: isolate; display: grid; gap: 3rem; align-items: center; padding-block: 3.5rem 2.5rem; }
 .home-hero-pattern--desktop { display: none; }
 .home-pattern-host { position: relative; isolation: isolate; }
 .home-workflow-divider { position: absolute; isolation: isolate; right: 0; top: -20px; width: clamp(160px, 32%, 320px); height: 44px; pointer-events: none; }
 .home-section-accent { left: auto; top: auto; width: min(40%, 360px); height: 180px; }
+/* Small signatures occupy section gutters; the cards and copy keep their original geometry. */
+.home-section-accent.home-product-accent { top: 1rem; bottom: auto; width: clamp(160px, 28%, 336px); height: auto; aspect-ratio: 2; }
+.home-closing-divider { position: absolute; isolation: isolate; right: 0; top: -42px; width: clamp(160px, 22%, 260px); height: 38px; pointer-events: none; }
 .home-hero-copy { display: grid; justify-items: start; gap: 1.5rem; }
 .home-eyebrow { display: flex; align-items: center; gap: 0.6rem; color: var(--sc-primary); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; }
 .home-dot { width: 0.4rem; height: 0.4rem; flex: none; background: currentColor; border-radius: 50%; }
@@ -222,7 +228,7 @@ const questions = [
 .home-trust-grid ul { display: grid; gap: 0.75rem; color: var(--sc-muted); font-size: 0.9rem; }
 .home-trust-grid li { padding-left: 1rem; border-left: 2px solid var(--sc-border); }
 .home-faq { display: grid; align-items: start; gap: 2.5rem; }
-.home-final { padding-bottom: clamp(3rem, 6vw, 5rem); }
+.home-final { position: relative; isolation: isolate; padding-bottom: clamp(3rem, 6vw, 5rem); }
 @media (min-width: 40rem) {
   .home-actions :deep(.sc-button > span[aria-hidden]) { display: inline; }
   .home-actions { display: flex; flex-wrap: wrap; width: auto; gap: 0.75rem; }
@@ -233,7 +239,7 @@ const questions = [
   .home-pillars { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (min-width: 64rem) {
-  .home-hero-pattern--desktop { display: block; }
+  .home-hero .home-hero-pattern--desktop { display: block; inset-inline: calc((100% - 100cqw) / 2); }
   .home-hero-pattern--mobile { display: none; }
   .home-hero { grid-template-columns: 1.1fr 1fr; gap: 4rem; padding-block: 3rem; }
   .home-product-stage { margin-left: 1rem; }

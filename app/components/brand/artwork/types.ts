@@ -1,4 +1,4 @@
-export type PatternPaint = 'plane' | 'return' | 'veil' | 'line' | 'gold' | 'quiet'
+export type PatternPaint = 'plane' | 'return' | 'veil' | 'line' | 'gold' | 'quiet' | 'edge' | 'horizon'
 export interface PatternPath {
   d: string
   fill?: PatternPaint

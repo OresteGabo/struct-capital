@@ -3,6 +3,7 @@ import { test } from 'node:test'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { chromium } from 'playwright'
 import { websiteBrandPatterns, defineWebsiteBrandPatterns } from '../shared/website-brand-patterns.ts'
+import { BrandPattern, brandPatterns, getBrandPattern } from '../shared/brand-patterns.ts'
 import { defaultBrandPatternConfig, normalizeBrandPatternConfig } from '../shared/brand-pattern-config.ts'
 
 const origin = process.env.PATTERN_GALLERY_ORIGIN ?? 'http://127.0.0.1:3000'
@@ -12,10 +13,15 @@ const output = 'exports/brand-patterns/integration'
 const normalizedText = value => value.replace(/\s+/g, ' ').trim()
 
 test('website configuration permits disabled slots and rejects unsuitable placements', () => {
-  const disabled = { hero: null, sections: { independence: null, product: null }, dividers: { workflow: null } }
+  // Every autocomplete choice must resolve to an implemented registry entry.
+  assert.equal(Object.keys(BrandPattern).length, 24)
+  assert.deepEqual(new Set(Object.values(BrandPattern)), new Set(brandPatterns.map(item => item.id)))
+  for (const id of Object.values(BrandPattern)) assert.equal(getBrandPattern(id).id, id)
+  const disabled = { hero: null, sections: { independence: null, product: null }, dividers: { workflow: null, closing: null } }
   assert.deepEqual(defineWebsiteBrandPatterns(disabled), disabled)
   assert.throws(() => defineWebsiteBrandPatterns({ ...disabled, hero: { ...defaultBrandPatternConfig, pattern: 'capital-arc-04' } }), /not intended for hero/)
   assert.throws(() => defineWebsiteBrandPatterns({ ...disabled, dividers: { workflow: defaultBrandPatternConfig } }), /not intended for divider/)
+  assert.throws(() => defineWebsiteBrandPatterns({ ...disabled, dividers: { workflow: null, closing: defaultBrandPatternConfig } }), /not intended for divider/)
   const optional = defineWebsiteBrandPatterns({ ...disabled, sections: { independence: { ...defaultBrandPatternConfig, pattern: 'capital-contour-02', intensity: .3 }, product: { ...defaultBrandPatternConfig, pattern: 'sc-cut-03', intensity: .35 } } })
   assert.equal(optional.sections.product.pattern, 'sc-cut-03')
 })
@@ -89,6 +95,9 @@ test('public website patterns preserve content, links, native responsive layout 
         const divider = page.locator('.home-workflow-divider [data-brand-pattern]')
         if (websiteBrandPatterns.dividers.workflow) assert.equal(await divider.getAttribute('data-brand-pattern'), websiteBrandPatterns.dividers.workflow.pattern)
         else assert.equal(await divider.count(), 0)
+        const closing = page.locator('.home-closing-divider [data-brand-pattern]')
+        if (websiteBrandPatterns.dividers.closing) assert.equal(await closing.getAttribute('data-brand-pattern'), websiteBrandPatterns.dividers.closing.pattern)
+        else assert.equal(await closing.count(), 0)
         assert.equal(await page.locator('.home-section-accent').count(), Object.values(websiteBrandPatterns.sections).filter(Boolean).length)
         assert.equal(await page.locator('.sc-pattern-layer').evaluateAll(nodes => nodes.every(el => el.inert && el.getAttribute('aria-hidden') === 'true' && getComputedStyle(el).pointerEvents === 'none')), true)
         assert.equal(await page.evaluate(() => { const ids = Array.from(document.querySelectorAll('[id]'), el => el.id); return ids.length === new Set(ids).size }), true)

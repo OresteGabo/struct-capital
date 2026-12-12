@@ -1,4 +1,4 @@
-import { brandPatterns, type BrandPatternId, type BrandPatternLayout } from './brand-patterns.ts'
+import { BrandPattern, brandPatterns, type BrandPatternId, type BrandPatternLayout } from './brand-patterns.ts'
 
 export interface BrandPatternConfig {
   pattern: BrandPatternId
@@ -17,7 +17,7 @@ export const brandPatternLimits = {
 } as const
 
 export const defaultBrandPatternConfig: Readonly<BrandPatternConfig> = {
-  pattern: 'structural-fold-01', layout: 'auto', scale: 1, x: 0, y: 0, intensity: 1,
+  pattern: BrandPattern.StructuralFold01, layout: 'auto', scale: 1, x: 0, y: 0, intensity: 1,
 }
 
 // Same bounded contract for the reusable layer, gallery, URLs and frame messages.

@@ -3,10 +3,13 @@ import { line, plane, type PatternArtwork } from './types'
 export const capitalArc = {
   'capital-arc-01': {
     desktop: [
-      plane('M0 552 C220 650 410 640 655 540 S1010 330 1230 358 L1230 620 H0Z', 'veil', .55),
-      ...Array.from({ length: 5 }, (_, i) => line(`M-40 ${530 + i * 12} C200 ${655 + i * 6} 410 ${647 + i * 8} 655 ${526 + i * 10} S1000 ${304 + i * 21} 1240 ${330 + i * 23}`, 1 - i * .13)),
+      plane('M0 552 C220 650 410 640 655 480 S1010 200 1230 188 L1230 620 H0Z', 'veil', .9),
+      ...Array.from({ length: 5 }, (_, i) => line(`M-40 ${530 + i * 12} C200 ${655 + i * 6} 410 ${647 + i * 8} 655 ${466 + i * 10} S1000 ${154 + i * 21} 1240 ${150 + i * 23}`, 1 - i * .13)),
     ],
-    mobile: Array.from({ length: 3 }, (_, i) => line(`M-20 ${318 + i * 12} C100 ${393 + i * 4} 240 ${357 + i * 7} 430 ${259 + i * 15}`, 1 - i * .22)),
+    mobile: [
+      plane('M-20 220 C100 290 240 170 430 75 L430 390 H-20Z', 'veil', .65),
+      ...Array.from({ length: 3 }, (_, i) => line(`M-20 ${190 + i * 12} C100 ${260 + i * 4} 240 ${160 + i * 7} 430 ${65 + i * 15}`, 1 - i * .22)),
+    ],
   },
   'capital-arc-02': {
     desktop: [

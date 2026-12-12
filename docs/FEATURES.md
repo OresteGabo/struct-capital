@@ -130,8 +130,13 @@ The development-only gallery browses 24 patterns, previews real homepage HTML an
 
 ## Website pattern integration — 2026-11-03
 
-The public homepage uses a restrained Crossing Planes hero and one small Capital Arc divider. One typed source configuration supports manual changes and optional section accents without public controls, persistence, rotation or new investor capabilities. Existing content, links, identity and screenshots are preserved. The gallery remains development-only. See [Brand patterns](BRAND_PATTERNS.md).
+The public homepage uses a manually configured hero and one small Capital Arc divider. One typed source configuration supports manual changes and optional section accents without public controls, persistence, rotation or new investor capabilities. Existing content, links, identity and screenshots are preserved. The gallery remains development-only. See [Brand patterns](BRAND_PATTERNS.md).
 
 ## Final brand-pattern audit — 2026-11-03
 
 All six families/four variants are verified, with 96 isolated SVG renders and 48 actual desktop/mobile page renders. Pattern switching preserves content/links/SEO/geometry; sampled shipped-hero text contrast exceeds 6:1. An existing screenshot-caption/callout overlap was corrected without changing copy/assets. Development editing/export surfaces remain excluded from production. See [Brand patterns](BRAND_PATTERNS.md#final-audit--2026-11-03).
+
+
+The reference-driven visibility correction strengthens all 24 SVG palettes, expands hero coverage, refines the main arc/fold/cut/contour compositions and keeps distinct mobile cropping. The configured hero uses intensity 1. Fresh SVG/page audits, seven-width checks, gallery tests and the local production build pass; representative PNGs were personally inspected. See [verification details](BRAND_PATTERNS.md#visibility-revision--2026-11-03).
+
+The homepage now uses two independently configurable quiet section accents: SC Cut facets in the product-heading gutter and a small divider above the final CTA. The existing workflow arc is retained. Copy, images and page flow are unchanged; no editor or visitor settings are introduced. See [quiet accents](BRAND_PATTERNS.md#quiet-accents-through-the-homepage--2026-11-03).

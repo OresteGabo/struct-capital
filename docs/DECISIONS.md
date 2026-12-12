@@ -204,3 +204,12 @@ Record significant decisions with date, status (`proposed`, `accepted`, `superse
 - **Alternatives:** Client-mounted overlays; duplicating hero content or preview layout; repeating one large pattern across sections; changing layout markup for each artwork choice.
 - **Rationale:** Static hosts preserve SSR/no-JavaScript behavior and content geometry. One configuration makes manual changes straightforward. Nullable slots preserve restraint; intended-placement validation prevents accidental hero use of a divider preset.
 - **Consequences:** The hero replaces a decorative watermark/stage fill only while enabled. Hero auto layout follows the page split; generic renderer auto layout still follows its container. Config changes require normal build/review before deployment. No new visitor settings, rotation, backend API, dependencies or copy/SEO changes. Vue shared-module imports use the established Nuxt root alias to avoid production SSR relative-external resolution errors.
+
+
+## ADR-025 — Visible tonal artwork with content-independent hero coverage
+- **Date:** 2026-11-03.
+- **Status:** Accepted within the owner-requested visual correction; supersedes ADR-024’s subdued palette choice.
+- **Decision:** Strengthen the shared SVG stops instead of extending intensity beyond 1. Use reduced tonal alpha in dark mode. Fill the hero’s decorative host with slice cropping, span desktop gutters using the homepage inline-size container, and anchor the separate mobile artwork to the right. Keep all stable IDs and the existing content grid.
+- **Alternatives:** Only raising the old intensity slider (still capped by faint SVG stops); embedding reference raster backgrounds; altering screenshot or headline layout.
+- **Rationale:** References show visible olive/gold planes and architectural edges, rather than watermark-strength decoration. Wider host coverage lets the artwork sit behind authentic screenshots while the headline stays quiet.
+- **Consequences:** Existing copied intensity values render more visibly. Review optional section accents when enabling them. Official logo assets, screenshots, product claims, dependencies and production route exclusion remain unchanged. The owner’s arc selection is preserved; configuration remains manual.
